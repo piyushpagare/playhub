@@ -1,127 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlayHub - Free Online Games</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18"><title>NEON DODGE: Pulse Run</title>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <style>
-:root{--bg:#f6f4ff;--card:#fff;--ink:#14122b;--mute:#5d5a7a;--line:#dcd8f2;--hot:#ff5d73;--sun:#ffd23f;--mint:#17a673;
---font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#14122b;--card:#1f1c3f;--ink:#f6f4ff;--mute:#a9a5cf;--line:#34305f;--mint:#3ddc97}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 20px}
-.logo{font-weight:800;font-size:26px;text-decoration:none;color:var(--ink);letter-spacing:-.5px}
-.logo span{background:var(--sun);color:#14122b;padding:0 8px;border-radius:8px;margin-left:2px}
-#q{flex:1;min-width:180px;max-width:420px;margin-left:auto;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-#q:focus,.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-main{max-width:1100px;margin:0 auto;padding:20px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 16px;letter-spacing:-1px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{font:inherit;font-weight:700;padding:7px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s}
-.card:hover{transform:translateY(-4px) rotate(-1deg)}
-.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:64px}
-.info{padding:10px 14px 14px}
-.info b{display:block;font-size:18px}
-.info small{color:var(--mute)}
-.empty{color:var(--mute);padding:40px 0}
-.back{display:inline-block;margin-bottom:12px;font-weight:700;color:var(--ink)}
-.stage{background:#000;border-radius:16px;overflow:hidden;border:2px solid var(--line);aspect-ratio:16/10;width:100%}
-.stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
-.bar h1{margin:0}
-.btn{font:inherit;font-weight:700;background:var(--sun);color:#14122b;border:2px solid #14122b;border-radius:10px;padding:8px 16px;cursor:pointer}
-.tag{display:inline-block;background:var(--mint);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:14px}
-footer{text-align:center;color:var(--mute);padding:30px 20px;font-size:14px}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-</style>
-</head>
-<body>
-<header>
-  <a class="logo" href="#">Play<span>Hub</span></a>
-  <input id="q" type="search" placeholder="Search games" aria-label="Search games">
-</header>
-<main id="app"></main>
-<footer>PlayHub - free online games</footer>
-
+:root{--bg:#080b18;--cyan:#55f6ff;--pink:#ff4da6;--gold:#ffd166}*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;touch-action:none}
+#app{height:100%;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 35%,#192a50,#080b18 68%)}
+canvas{width:min(100vw,1100px,calc(100vh * 1.6));height:min(100vh,690px,calc(100vw * .625));display:block;background:#090e20;border:1px solid #273b65;box-shadow:0 0 70px #00d9ff16}
+#hud{position:absolute;top:calc((100vh - min(100vh,690px,62.5vw))/2 + 12px);left:50%;transform:translateX(-50%);width:min(94vw,1000px);display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{background:#0c1730df;border:1px solid #30476f;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:900;letter-spacing:.06em}
+#overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050817aa;backdrop-filter:blur(8px)}
+.panel{width:min(92vw,470px);max-height:90vh;overflow:auto;padding:25px;border:1px solid #3b5683;border-radius:23px;background:linear-gradient(145deg,#152649f5,#090f22f8);box-shadow:0 20px 80px #000a;text-align:center}
+.logo{font-size:clamp(38px,8vw,62px);line-height:.9;font-weight:1000;letter-spacing:-.075em;margin:5px 0 12px;background:linear-gradient(90deg,#55f6ff,#a18aff,#ff4da6);color:transparent;background-clip:text}
+.sub{color:#a9badb;font-size:14px;line-height:1.5;margin:10px 0 19px}
+button{border:0;border-radius:12px;padding:12px 17px;font-size:13px;font-weight:950;letter-spacing:.06em;cursor:pointer;color:#06111e;background:linear-gradient(90deg,#55f6ff,#a0fbff);box-shadow:0 5px 22px #55f6ff2c}
+button:disabled{opacity:.4;cursor:not-allowed}button.secondary{background:#182747;color:#dce9ff;border:1px solid #3b527b;box-shadow:none}button.pink{background:linear-gradient(90deg,#ff4da6,#ff91bd);color:#210a18}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+.stats{display:flex;justify-content:center;gap:22px;color:#b9c9e6;font-size:11px;margin:17px 0}.stats b{display:block;color:#fff;font-size:21px;margin-top:3px}
+.small{font-size:11px;color:#8296ba;margin-top:16px}.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.tile{background:#0c1730;border:1px solid #263d65;border-radius:12px;padding:10px;font-size:12px;color:#aebfe0}
+.tile b{display:block;color:#fff;font-size:18px;margin-top:3px}
+#toast{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);padding:10px 16px;background:#111d38;border:1px solid #3b5c8c;border-radius:30px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.mission{display:flex;justify-content:space-between;gap:10px;text-align:left;background:#0b1730;border:1px solid #253d65;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:12px;color:#c4d3ed}.mission small{color:#8fa5c9}
+@media(max-width:600px){.panel{padding:19px}.pill{font-size:10px;padding:7px 9px}}
+</style></head>
+<body><div id="app">
+<canvas id="game" width="1000" height="625"></canvas>
+<div id="hud" class="hidden"><div class="pill">SCORE <span id="score">0</span></div><div class="pill">BEST <span id="best">0</span></div><div class="pill">ENERGY ◆ <span id="energy">0</span></div><div class="pill">STREAK ×<span id="streak">1</span></div></div>
+<div id="overlay"><section class="panel" id="menu">
+<div class="logo">NEON<br>PULSE RUN</div><div class="sub">Dodge the pulse gates. Collect energy. Complete missions. Chase your best run.</div>
+<div class="stats"><div>BEST<b id="menuBest">0</b></div><div>ENERGY<b id="menuEnergy">0</b></div><div>SKINS<b id="skinCount">1/8</b></div></div>
+<div class="actions"><button id="play">START RUN</button><button class="secondary" id="missionsBtn">MISSIONS</button><button class="secondary" id="garageBtn">GARAGE</button></div>
+<div class="actions"><button class="secondary" id="leaderBtn">LEADERBOARD</button><button class="secondary" id="soundBtn">SOUND: ON</button></div>
+<div class="small">A / D or ← / → · Tap left/right side · Escape to pause</div>
+</section>
+<section class="panel hidden" id="missionPanel"><div class="logo" style="font-size:39px">MISSIONS</div><div class="sub">Finish objectives during your runs to earn energy.</div><div id="missionList"></div><div class="actions"><button class="secondary" id="missionBack">BACK</button></div></section>
+<section class="panel hidden" id="garagePanel"><div class="logo" style="font-size:39px">GARAGE</div><div class="sub">Unlock and equip neon trails. Your energy: <b id="garageEnergy">0</b></div><div id="skinDisplay" style="font-size:21px;font-weight:950;margin:18px;color:#55f6ff">CYAN CORE</div><div class="actions"><button class="secondary" id="skinPrev">◀</button><button id="skinAction">EQUIP</button><button class="secondary" id="skinNext">▶</button></div><div class="actions"><button class="secondary" id="garageBack">BACK</button></div></section>
+<section class="panel hidden" id="leaderPanel"><div class="logo" style="font-size:37px">LEADERBOARD</div><div class="sub" id="leaderStatus">Your local best scores are shown below. Global CrazyGames leaderboard access requires an invitation and portal configuration.</div><div id="leaderRows"></div><div class="actions"><button class="secondary" id="leaderBack">BACK</button></div></section>
+<section class="panel hidden" id="overPanel"><div class="logo" style="font-size:46px">RUN OVER</div><div class="sub" id="resultText">The grid got you.</div><div class="stats"><div>SCORE<b id="finalScore">0</b></div><div>BEST<b id="finalBest">0</b></div><div>ENERGY<b id="finalEnergy">0</b></div></div><div class="actions"><button id="again">TRY AGAIN</button><button class="secondary" id="home">HOME</button></div><div class="actions"><button class="pink" id="reward">▶ WATCH AD · +50 ENERGY</button></div><div class="small">Optional reward is granted only when the ad completes successfully.</div></section>
+<section class="panel hidden" id="pausePanel"><div class="logo" style="font-size:42px">PAUSED</div><div class="actions"><button id="resume">RESUME</button><button class="secondary" id="quit">QUIT RUN</button></div></section>
+</div><div id="toast"></div></div>
 <script>
-/* ===== ADD YOUR GAMES HERE =====
-   Each game: id (no spaces), title, category, emoji, color (thumbnail background), desc,
-   and ONE of:  url: "games/my-game/index.html"  (folder of an HTML5 game inside your site)
-                srcdoc: "<html>...</html>"       (tiny game written inline)           */
-var GAMES = [
- {id:"tap-target",title:"Tap Target",category:"Arcade",emoji:"🎯",color:"#ffd9de",desc:"Tap the red dot as many times as you can in 30 seconds.",
-  srcdoc:`<body style="margin:0;font-family:sans-serif;background:#1e1b4b;color:#fff;text-align:center;user-select:none">
-<p id=s style="margin:10px">Score: 0 | Time: 30</p>
-<div id=a style="position:relative;width:min(92vw,360px);height:260px;margin:auto;background:#312e81;border-radius:12px;overflow:hidden"><div id=t style="position:absolute;width:56px;height:56px;border-radius:50%;background:#f43f5e;cursor:pointer"></div></div>
-<button id=b style="margin:12px;padding:8px 18px;font-size:16px">Start</button>
-<script>
-var sc=0,tm=30,iv,run=0,t=document.getElementById('t'),a=document.getElementById('a'),s=document.getElementById('s');
-function mv(){t.style.left=Math.random()*(a.clientWidth-56)+'px';t.style.top=Math.random()*(a.clientHeight-56)+'px'}
-function up(){s.textContent='Score: '+sc+' | Time: '+tm}
-t.onclick=function(){if(run){sc++;up();mv()}};
-document.getElementById('b').onclick=function(){sc=0;tm=30;run=1;mv();up();clearInterval(iv);iv=setInterval(function(){tm--;up();if(tm<=0){clearInterval(iv);run=0;s.textContent='Game over! Score: '+sc}},1000)};
-mv();
-<\/script></body>`},
- {id:"snake",title:"Snake",category:"Classic",emoji:"🐍",color:"#d6f5e3",desc:"Eat the red squares and grow. Arrow keys or swipe to steer.",
-  srcdoc:`<body style="margin:0;background:#052e16;color:#fff;font-family:sans-serif;text-align:center">
-<p id=s style="margin:8px">Score: 0</p>
-<canvas id=c width=300 height=300 style="background:#14532d;border-radius:8px;touch-action:none"></canvas>
-<script>
-var c=document.getElementById('c'),x=c.getContext('2d'),G=15,S=20,sn,d,f,sc,iv,m=document.getElementById('s');
-function init(){sn=[{x:7,y:7}];d={x:1,y:0};sc=0;m.textContent='Score: 0';pf();clearInterval(iv);iv=setInterval(step,120)}
-function pf(){f={x:Math.floor(Math.random()*G),y:Math.floor(Math.random()*G)}}
-function step(){var h={x:sn[0].x+d.x,y:sn[0].y+d.y};
-if(h.x<0||h.y<0||h.x>=G||h.y>=G||sn.some(function(p){return p.x==h.x&&p.y==h.y})){m.textContent='Game over! Score '+sc+' - steer to retry';clearInterval(iv);iv=null;return}
-sn.unshift(h);if(h.x==f.x&&h.y==f.y){sc++;m.textContent='Score: '+sc;pf()}else sn.pop();
-x.clearRect(0,0,300,300);x.fillStyle='#f43f5e';x.fillRect(f.x*S,f.y*S,S-2,S-2);x.fillStyle='#4ade80';sn.forEach(function(p){x.fillRect(p.x*S,p.y*S,S-2,S-2)})}
-function dir(dx,dy){if(!iv)init();if(dx+d.x||dy+d.y)d={x:dx,y:dy}}
-onkeydown=function(e){var k={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[e.keyCode];if(k){e.preventDefault();dir(k[0],k[1])}};
-var tx,ty;c.ontouchstart=function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY};
-c.ontouchend=function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
-if(Math.abs(dx)>Math.abs(dy))dir(dx>0?1:-1,0);else dir(0,dy>0?1:-1)};
-init();
-<\/script></body>`}
-];
-
-var app=document.getElementById('app'), q=document.getElementById('q'), cat="All";
-
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-function home(){
-  var cats=["All"].concat(GAMES.map(function(g){return g.category}).filter(function(v,i,a){return a.indexOf(v)==i}));
-  var term=q.value.trim().toLowerCase();
-  var list=GAMES.filter(function(g){return (cat=="All"||g.category==cat)&&g.title.toLowerCase().indexOf(term)>-1});
-  app.innerHTML='<h1>Pick a game. Play instantly.</h1><div class="chips">'+
-    cats.map(function(c){return '<button class="chip" aria-pressed="'+(c==cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
-    (list.length?'<div class="grid">'+list.map(function(g){
-      return '<a class="card" href="#'+esc(g.id)+'"><div class="thumb" style="background:'+esc(g.color)+'">'+g.emoji+'</div><div class="info"><b>'+esc(g.title)+'</b><small>'+esc(g.category)+'</small></div></a>'}).join('')+'</div>'
-      :'<p class="empty">No games match that search. Try a different word.</p>');
-  Array.prototype.forEach.call(app.querySelectorAll('.chip'),function(b){b.onclick=function(){cat=b.dataset.c;home()}});
-}
-
-function play(g){
-  app.innerHTML='<a class="back" href="#">&larr; All games</a><div class="stage"><iframe id="f" title="'+esc(g.title)+'" allow="fullscreen; gamepad"></iframe></div>'+
-    '<div class="bar"><h1>'+esc(g.title)+'</h1><span class="tag">'+esc(g.category)+'</span><button class="btn" id="fs">Full screen</button></div><p>'+esc(g.desc)+'</p>';
-  var f=document.getElementById('f');
-  /* sandbox keeps games from touching your site. Games hosted in your own folders need same-origin to load their files. */
-  if(g.srcdoc){f.setAttribute('sandbox','allow-scripts');f.srcdoc=g.srcdoc}
-  else{f.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock');f.src=g.url}
-  document.getElementById('fs').onclick=function(){if(f.requestFullscreen)f.requestFullscreen()};
-  document.title=g.title+' - PlayHub';window.scrollTo(0,0);
-}
-
-function route(){
-  var id=location.hash.slice(1),g=GAMES.filter(function(x){return x.id==id})[0];
-  if(g)play(g);else{document.title="PlayHub - Free Online Games";home()}
-}
-q.oninput=function(){if(location.hash.length>1)location.hash="";else home()};
-window.onhashchange=route;route();
-</script>
-</body>
-</html>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),W=1000,H=625,lanes=[330,500,670],SAVE_KEY='neonPulseRunPremiumV1';
+const skins=[['CYAN CORE','#55f6ff',0],['HOT PINK','#ff4da6',100],['GOLD RUSH','#ffd166',220],['VIOLET FLUX','#a18aff',360],['TOXIC MINT','#7dff9b',520],['EMBER','#ff784f',700],['ICE BLUE','#8bd5ff',900],['ULTRA WHITE','#f4f7ff',1200]];
+const missions=[{id:'score250',name:'Warm-up',desc:'Score 250 points in one run',goal:250,reward:35,stat:'bestRunScore'},{id:'energy15',name:'Energy Hunter',desc:'Collect 15 energy orbs total',goal:15,reward:45,stat:'totalOrbs'},{id:'runs5',name:'Keep Going',desc:'Play 5 runs',goal:5,reward:60,stat:'runs'},{id:'score800',name:'Pulse Master',desc:'Score 800 points in one run',goal:800,reward:100,stat:'bestRunScore'},{id:'energy60',name:'Collector Elite',desc:'Collect 60 energy orbs total',goal:60,reward:130,stat:'totalOrbs'}];
+let sdkReady=false,sdkEnv='disabled',platformMuted=false,state='menu',score=0,best=0,bank=0,runEnergy=0,lane=1,obstacles=[],orbs=[],particles=[],stars=[],spawn=.6,orbSpawn=1.2,speed=275,elapsed=0,last=0,skin=0,owned=[true,false,false,false,false,false,false,false],soundOn=true,mutedForAd=false,audio=null,adBusy=false,missionData={runs:0,totalOrbs:0,claimed:[]},recentScores=[],streak=1,shake=0;
+for(let i=0;i<100;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.4,v:Math.random()*22+9});
+const sdk=()=>window.CrazyGames&&window.CrazyGames.SDK;
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,1900)}
+function safe(fn){try{fn()}catch(e){console.warn('SDK call:',e)}}
+async function initSDK(){try{if(!sdk())return;await sdk().init();sdkReady=true;sdkEnv=sdk().environment||'unknown';console.log('CrazyGames SDK ready:',sdkEnv);platformMuted=!!sdk().game?.settings?.muteAudio;if(sdk().game?.addSettingsChangeListener)sdk().game.addSettingsChangeListener(settings=>{platformMuted=!!settings?.muteAudio});await loadSave()}catch(e){console.warn('SDK init failed; local fallback',e);await loadSave()}}
+function save(){const d={best,bank,skin,owned,soundOn,missionData,recentScores};try{if(sdkReady&&sdk().data)sdk().data.setItem(SAVE_KEY,JSON.stringify(d));else localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){try{localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(_){} }}
+async function loadSave(){let raw=null;try{if(sdkReady&&sdk().data)raw=sdk().data.getItem(SAVE_KEY);if(!raw)raw=localStorage.getItem(SAVE_KEY)}catch(e){}if(raw)try{let d=JSON.parse(raw);best=+d.best||0;bank=+d.bank||0;skin=Math.min(7,Math.max(0,+d.skin||0));if(Array.isArray(d.owned)&&d.owned.length===8)owned=d.owned.map(Boolean);owned[0]=true;if(!owned[skin])skin=0;soundOn=d.soundOn!==false;missionData={...missionData,...d.missionData};recentScores=Array.isArray(d.recentScores)?d.recentScores.slice(0,5):[]}catch(e){}updateUI()}
+function gameplayStart(){if(sdkReady)safe(()=>sdk().game.gameplayStart())}function gameplayStop(){if(sdkReady)safe(()=>sdk().game.gameplayStop())}
+function updateUI(){$('best').textContent=best;$('energy').textContent=bank;$('menuBest').textContent=best;$('menuEnergy').textContent=bank;$('skinCount').textContent=owned.filter(Boolean).length+'/8';$('soundBtn').textContent='SOUND: '+(soundOn?'ON':'OFF');$('streak').textContent=streak}
+function setPanel(id){['menu','missionPanel','garagePanel','leaderPanel','overPanel','pausePanel'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('overlay').classList.remove('hidden')}
+function hideOverlay(){$('overlay').classList.add('hidden')}
+function tone(freq=440,dur=.08,type='sine',vol=.035){if(!soundOn||mutedForAd||platformMuted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
+function soundToggle(){soundOn=!soundOn;save();updateUI();if(soundOn)tone(660)}
+function start(){score=0;runEnergy=0;lane=1;obstacles=[];orbs=[];particles=[];spawn=.5;orbSpawn=1.1;speed=275;elapsed=0;streak=1;shake=0;state='play';missionData.runs++;save();$('hud').classList.remove('hidden');hideOverlay();gameplayStart();last=performance.now();tone(520,.12);requestAnimationFrame(loop)}
+function endRun(){if(state!=='play')return;state='over';gameplayStop();let isRecord=score>best;best=Math.max(best,score);bank+=runEnergy;missionData.totalOrbs+=runEnergy;missionData.bestRunScore=Math.max(missionData.bestRunScore||0,score);recentScores.unshift(score);recentScores=recentScores.slice(0,5);save();updateUI();$('finalScore').textContent=score;$('finalBest').textContent=best;$('finalEnergy').textContent=runEnergy;$('resultText').textContent=isRecord?'NEW PERSONAL RECORD! The grid fears you.':'The pulse caught you. Ready for another run?';checkMissions();$('reward').disabled=false;$('reward').textContent='▶ WATCH AD · +50 ENERGY';setPanel('overPanel');tone(115,.4,'sawtooth',.05);if(sdkReady&&score>=150)safe(()=>sdk().game.happytime())}
+function move(d){if(state!=='play')return;let old=lane;lane=Math.max(0,Math.min(2,lane+d));if(old!==lane){tone(300+lane*120,.055,'triangle',.025);for(let i=0;i<9;i++)particles.push({x:lanes[old],y:505,vx:(Math.random()-.5)*170,vy:-Math.random()*150,life:.4,color:skins[skin][1],size:2+Math.random()*3})}}
+function spawnHazard(){let l=Math.floor(Math.random()*3),block=Math.random()<.22;obstacles.push({lane:l,y:-120,h:block?112:64,w:block?104:78,type:block?'block':'gate',phase:Math.random()*6})}
+function spawnOrb(){orbs.push({lane:Math.floor(Math.random()*3),y:-30,spin:0})}
+function collision(o){return o.lane===lane&&o.y+o.h>480&&o.y<530}
+function update(dt){elapsed+=dt;speed=275+Math.min(300,elapsed*5.5);score=Math.floor(elapsed*10);$('score').textContent=score;spawn-=dt;if(spawn<=0){spawnHazard();spawn=Math.max(.39,1.02-elapsed*.007)*(0.78+Math.random()*.45)}orbSpawn-=dt;if(orbSpawn<=0){spawnOrb();orbSpawn=1.1+Math.random()*1.1}
+for(let o of obstacles)o.y+=speed*dt;obstacles=obstacles.filter(o=>o.y<H+140);
+for(let o of orbs){o.y+=speed*dt;o.spin+=dt*4;if(o.lane===lane&&Math.abs(o.y-505)<27){o.got=true;runEnergy++;streak=Math.min(9,streak+1);tone(760+streak*35,.08,'sine',.035);for(let i=0;i<15;i++)particles.push({x:lanes[o.lane],y:o.y,vx:(Math.random()-.5)*230,vy:(Math.random()-.5)*220,life:.55,color:'#ffd166',size:2+Math.random()*3})}}
+orbs=orbs.filter(o=>o.y<H+50&&!o.got);for(let o of obstacles)if(collision(o)){shake=12;endRun();return}
+for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);for(let s of stars){s.y+=s.v*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}}shake=Math.max(0,shake-dt*35)}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(){ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1534');bg.addColorStop(1,'#070a17');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+for(let s of stars){ctx.fillStyle=`rgba(130,185,255,${.17+s.s*.12})`;ctx.fillRect(s.x,s.y,s.s,s.s)}
+// moving ambient light bands
+ctx.globalAlpha=.09;for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#a18aff':'#55f6ff';ctx.fillRect(0,(elapsed*50+i*145)%H,W,2)}ctx.globalAlpha=1;
+for(let i=0;i<3;i++){ctx.fillStyle=i===lane&&state==='play'?'#102a43':'#0b142b';ctx.fillRect(lanes[i]-66,0,132,H);ctx.strokeStyle='#1b3157';ctx.strokeRect(lanes[i]-66,0,132,H)}
+ctx.setLineDash([7,13]);ctx.strokeStyle='#2a4168';ctx.lineWidth=1;for(let x of [415,585]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}ctx.setLineDash([]);
+for(let o of obstacles){ctx.save();let pulse=.75+Math.sin(elapsed*7+o.phase)*.15;ctx.shadowBlur=25;ctx.shadowColor='#ff386d';ctx.fillStyle=`rgba(255,65,116,${pulse})`;rr(lanes[o.lane]-o.w/2,o.y,o.w,o.h,12);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffd5e2';ctx.fillRect(lanes[o.lane]-o.w/2+10,o.y+10,o.w-20,4);ctx.restore()}
+for(let o of orbs){ctx.save();ctx.translate(lanes[o.lane],o.y);ctx.rotate(o.spin);ctx.shadowBlur=24;ctx.shadowColor='#ffd166';ctx.strokeStyle='#ffd166';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#fff3c7';ctx.fillRect(-3,-3,6,6);ctx.restore()}
+for(let p of particles){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size||3,0,7);ctx.fill()}ctx.globalAlpha=1;
+let px=lanes[lane],color=skins[skin][1];ctx.save();ctx.shadowBlur=34;ctx.shadowColor=color;ctx.fillStyle=color;rr(px-23,482,46,48,13);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#071020';rr(px-11,493,22,25,6);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(px-5,499,10,4);ctx.restore();
+if(state==='play'){ctx.textAlign='center';ctx.fillStyle='#8ea3c7';ctx.font='12px system-ui';ctx.fillText('SWITCH LANES  •  COLLECT ENERGY  •  SURVIVE',W/2,H-18)}ctx.restore()}
+function loop(t){if(state!=='play')return;let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);draw();if(state==='play')requestAnimationFrame(loop)}
+function showMissions(){renderMissions();setPanel('missionPanel')}
+function renderMissions(){let html='';for(let m of missions){let value=m.stat==='bestRunScore'?(missionData.bestRunScore||0):(missionData[m.stat]||0),done=missionData.claimed.includes(m.id),complete=value>=m.goal;html+=`<div class="mission"><span><b>${m.name}</b><br><small>${m.desc} · ${Math.min(value,m.goal)}/${m.goal}</small></span><b>${done?'CLAIMED':complete?'✓ +'+m.reward+' ◆':m.reward+' ◆'}</b></div>`} $('missionList').innerHTML=html+'<div class="actions"><button id="claimMissions">CLAIM COMPLETED</button></div>'; $('claimMissions').onclick=claimMissions}
+function checkMissions(){renderMissions()}
+function claimMissions(){let total=0;for(let m of missions){let value=m.stat==='bestRunScore'?(missionData.bestRunScore||0):(missionData[m.stat]||0);if(value>=m.goal&&!missionData.claimed.includes(m.id)){missionData.claimed.push(m.id);total+=m.reward}}if(total){bank+=total;save();updateUI();toast('MISSION REWARDS: +'+total+' ENERGY')}else toast('No new completed missions yet');renderMissions()}
+let skinIndex=0;function renderGarage(){let s=skins[skinIndex];$('skinDisplay').textContent=s[0];$('skinDisplay').style.color=s[1];$('garageEnergy').textContent=bank;$('skinAction').textContent=owned[skinIndex]?(skin===skinIndex?'EQUIPPED':'EQUIP'):'UNLOCK · '+s[2]+' ◆';$('skinAction').disabled=!owned[skinIndex]&&bank<s[2]}
+function openGarage(){skinIndex=skin;renderGarage();setPanel('garagePanel')}
+function skinAction(){let s=skins[skinIndex];if(!owned[skinIndex]){if(bank<s[2])return;bank-=s[2];owned[skinIndex]=true}skin=skinIndex;save();updateUI();renderGarage();toast('TRAIL EQUIPPED')}
+function renderLeaderboard(){let rows=recentScores.map((s,i)=>`<div class="mission"><span>RUN ${i+1}</span><b>${s.toLocaleString()} PTS</b></div>`).join('');$('leaderRows').innerHTML=rows||'<div class="sub">No completed runs yet. Play a run to set your first score.</div>'}
+function openLeaderboard(){renderLeaderboard();setPanel('leaderPanel')}
+async function rewardedAd(){if(adBusy)return;adBusy=true;$('reward').disabled=true;$('reward').textContent='LOADING AD…';let finished=false;try{if(!sdkReady||!sdk()?.ad){toast('Reward ads activate on CrazyGames Preview/Full Launch.');return}await sdk().ad.requestAd('rewarded',{adStarted:()=>{mutedForAd=true;if(audio)audio.suspend()},adFinished:()=>{finished=true;mutedForAd=false;if(audio&&soundOn)audio.resume()},adError:()=>{mutedForAd=false;if(audio&&soundOn)audio.resume()}})}catch(e){console.warn('Reward ad:',e);mutedForAd=false}if(finished){bank+=50;save();updateUI();$('finalEnergy').textContent='+'+50;toast('+50 ENERGY RECEIVED')}else toast('Ad unavailable. No reward granted.');adBusy=false;$('reward').disabled=false;$('reward').textContent='▶ WATCH AD · +50 ENERGY'}
+function pause(){if(state!=='play')return;state='pause';gameplayStop();setPanel('pausePanel')}
+$('play').onclick=start;$('again').onclick=start;$('home').onclick=()=>{state='menu';$('hud').classList.add('hidden');setPanel('menu');updateUI()};
+$('missionsBtn').onclick=showMissions;$('missionBack').onclick=()=>setPanel('menu');$('garageBtn').onclick=openGarage;$('garageBack').onclick=()=>setPanel('menu');$('skinPrev').onclick=()=>{skinIndex=(skinIndex+skins.length-1)%skins.length;renderGarage()};$('skinNext').onclick=()=>{skinIndex=(skinIndex+1)%skins.length;renderGarage()};$('skinAction').onclick=skinAction;
+$('leaderBtn').onclick=openLeaderboard;$('leaderBack').onclick=()=>setPanel('menu');$('soundBtn').onclick=soundToggle;$('reward').onclick=rewardedAd;
+$('resume').onclick=()=>{state='play';hideOverlay();gameplayStart();last=performance.now();requestAnimationFrame(loop)};$('quit').onclick=()=>{state='menu';$('hud').classList.add('hidden');setPanel('menu');updateUI()};
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D',' ','Escape'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.key==='Escape'){if(state==='play')pause();else if(state==='pause')$('resume').click()}});
+canvas.addEventListener('pointerdown',e=>{if(state!=='play')return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;move(x<W/2?-1:1)});
+// CrazyGames handles focus/visibility lifecycle; do not emit gameplayStop for focus changes.
+function idle(){if(state!=='play')draw();requestAnimationFrame(idle)}
+(async()=>{draw();await initSDK();updateUI();requestAnimationFrame(idle)})();
+})();
+</script></body></html>
